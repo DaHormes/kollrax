@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS customers (email TEXT PRIMARY KEY, name TEXT NOT NULL DEFAULT '', company TEXT NOT NULL DEFAULT '', plan_id TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', subscription_code TEXT NOT NULL DEFAULT '', next_payment_date TEXT NOT NULL DEFAULT '', magic_token TEXT, token_expires_at TEXT, updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS billing_events (id INTEGER PRIMARY KEY AUTOINCREMENT, event TEXT NOT NULL, reference TEXT NOT NULL, email TEXT NOT NULL, status TEXT NOT NULL, payload TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_customers_magic_token ON customers(magic_token);

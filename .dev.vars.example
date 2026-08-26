@@ -1,0 +1,6 @@
+PAYSTACK_SECRET_KEY="paste-your-paystack-secret-key-here"
+RESEND_API_KEY="paste-your-resend-api-key-here"
+APP_URL="https://kollrax.com"
+PAYSTACK_PLAN_STARTER="PLN_r69wecn9ndyn72x"
+PAYSTACK_PLAN_BUSINESS="PLN_r69wecn9ndyn72x"
+PAYSTACK_PLAN_ENTERPRISE="PLN_r69wecn9ndyn72x"

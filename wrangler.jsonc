@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kollrax",
+  "compatibility_date": "2026-07-08",
+  "main": "worker.ts",
+
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kollrax-db",
+      "database_id": "5cadc0be-081d-4ad1-9b24-1d1764ebfd23"
+    }
+  ],
+
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}
