@@ -16,7 +16,7 @@ async function handleApi(request: Request, env: Env, url: URL) {
     const body = await request.json() as { email?: string; planId?: string; onboarding?: Record<string, string> };
     if (!body.email || !body.planId || !plans[body.planId]) return json({ error: "Email and a valid plan are required." }, 400);
     const origin = env.APP_URL || url.origin;
-    const response = await paystack(env, "/transaction/initialize", { method: "POST", body: JSON.stringify({ email: body.email, plan: planCode(env, body.planId), currency: "USD", callback_url: `${origin}/checkout/success`, metadata: { planId: body.planId, onboarding: body.onboarding || {} } }) });
+    const response = await paystack(env, "/transaction/initialize", { method: "POST", body: JSON.stringify({ email: body.email, plan: planCode(env, body.planId), currency: "NGN", callback_url: `${origin}/checkout/success`, metadata: { planId: body.planId, onboarding: body.onboarding || {} } }) });
     const result = await response.json() as { status: boolean; message?: string; data?: { authorization_url: string; reference: string } };
     if (!response.ok || !result.status) return json({ error: result.message || "Paystack could not initialize this payment." }, 502);
     return json({ authorizationUrl: result.data?.authorization_url, reference: result.data?.reference });
